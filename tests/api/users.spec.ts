@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { UsersApi } from '../../src/api/clients/users.api';
-import { UsersResponse } from '../../src/models/users.model';
+import { UsersResponseSchema } from '../../src/schemas/users.schema';
+// importe errado pois a pasta está com outro nome agoraimport { UsersResponse } from '../../src/models/users.model';
 
 test.describe('Users API', () => {
   // teste referente a validação do retorno 200
@@ -13,8 +14,9 @@ test.describe('Users API', () => {
     expect(response.status()).toBe(200);
     expect(response.headers()['content-type']).toContain('application/json');
     
-    const responseBody = await response.json() as UsersResponse;
-  
+    // const errado pois náo existe mais const responseBody = await response.json() as UsersResponse;
+  const responseBody = UsersResponseSchema.parse(await response.json());
+ 
    expect(responseBody.users).toBeInstanceOf(Array); 
    expect(responseBody.users.length).toBeGreaterThan(0); 
    expect(responseBody.total).toBeGreaterThan(0); 
@@ -30,14 +32,14 @@ expect(firstUser.firstName).toContain('Emi');
 
 expect(firstUser.age).toBe(29);
 expect(firstUser.gender ).toBe('female');
-expect(firstUser).toMatchObject({
+/*expect(firstUser).toMatchObject({
       id: expect.any(Number),
       firstName: expect.any(String),
       lastName: expect.any(String),
       email: expect.stringContaining('@'),
       age: expect.any(Number),
       gender: expect.any(Number),
-    });
+    }); validações de contrato no código*/
   });
 
   // validação de um test negativo
@@ -51,4 +53,4 @@ expect(firstUser).toMatchObject({
 
   }); 
   
-}); 
+});
